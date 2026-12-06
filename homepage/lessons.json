@@ -1,0 +1,37 @@
+[
+  {
+    "folder": "internet-and-web",
+    "title": "Internet and the Web",
+    "description": "How browsers and servers work together to show a webpage."
+  },
+  {
+    "folder": "domain-dns-url",
+    "title": "Domains, DNS, and URLs",
+    "description": "How web addresses help browsers find the right place."
+  },
+  {
+    "folder": "http-https",
+    "title": "HTTP and HTTPS",
+    "description": "How browsers and servers exchange requests and responses."
+  },
+  {
+    "folder": "understanding-apis",
+    "title": "APIs and JSON",
+    "description": "How applications ask for data and share it in a common format."
+  },
+  {
+    "folder": "rest-apis",
+    "title": "REST APIs and HTTP Methods",
+    "description": "How API endpoints and HTTP methods work with resources."
+  },
+  {
+    "folder": "mern-architecture",
+    "title": "MERN Stack Architecture",
+    "description": "How the frontend, backend, and database fit together."
+  },
+  {
+    "folder": "git-github",
+    "title": "Git and GitHub Workflow",
+    "description": "How branches, commits, and reviews help a team work on one project."
+  }
+]

@@ -21,15 +21,25 @@ During Session 01, the site and all lesson pages use HTML and CSS. The seven les
    cd aau-developer-hub
    ```
 
-3. In your file explorer, open `index.html` in a browser. Open the folder in your editor to work on the site. Save your changes and refresh the browser to see them.
+3. In your file explorer, open `index.html` in a browser. For a lesson, open the `index.html` in its assigned folder. Save a lesson change and refresh the browser to see it.
 
-The site needs no build step or package installation. You can resize your browser window to check the desktop and mobile layouts.
+## Edit the homepage
+
+The homepage uses small HTML files in `homepage/components/`, a page layout in `homepage/layout.html`, and lesson card content in `homepage/lessons.json`. Edit those source files for homepage content and `style.css` for its styles. After editing the HTML sources or card data, run this command from the repository root with Python 3.10 or later:
+
+```sh
+python3 scripts/build_homepage.py
+```
+
+The script updates `index.html`. Commit the updated page along with the source changes. Run `python3 scripts/build_homepage.py --check` to check that the committed page matches its sources. The generated page opens directly in the browser. Student lesson pages live in `lessons/` and are edited directly.
 
 ## Repository structure
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` and `style.css` | Course homepage and its styles |
+| `index.html` and `style.css` | Generated homepage and its stylesheet |
+| `homepage/` | Page layout, HTML components, and lesson card content |
+| `scripts/build_homepage.py` | Builds the homepage from its source files |
 | `lessons/` | One folder per lesson, with its own `index.html` and `style.css` once contributed |
 | `assets/` | Shared files such as images, when needed |
 | `CONTRIBUTING.md` | Git and GitHub instructions for students |
@@ -39,5 +49,7 @@ The site needs no build step or package installation. You can resize your browse
 ## Assignments and contributions
 
 After every session, the instructor assigns one GitHub issue to each student. Find your issue in the repository's [Issues tab](https://github.com/ibrahim97zak/aau-developer-hub/issues). It explains the task, which files you may change, what your work should include, and how to submit it.
+
+For Session 01, read and apply the frontend practice in your issue. In your pull request, describe what you used, where you applied it, why it helped, and how you checked it.
 
 Read the [contribution guide](CONTRIBUTING.md) and [AI policy](AI_POLICY.md) before starting. Work on a feature branch and submit a pull request targeting `main`. The instructor reviews the work and authorizes merging.

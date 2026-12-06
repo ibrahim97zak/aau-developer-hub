@@ -12,6 +12,12 @@ Closes #ISSUE_NUMBER
 
 <!-- Explain one thing you learned in your own words. -->
 
+## Frontend practice applied
+
+- **What and where** <!-- Name the practice and point to the part of your page or stylesheet where you used it. -->
+- **Why** <!-- Explain how this choice helped people use or understand your page. -->
+- **How I checked it** <!-- Describe the check from your issue and what you observed. -->
+
 ## Challenges I faced
 
 <!-- Describe a challenge and how you worked through it. -->
