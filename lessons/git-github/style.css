@@ -1,0 +1,408 @@
+/* Git & GitHub lesson. Plain CSS, with a mobile-first layout. */
+:root {
+  --ink: #172d46;
+  --muted: #43566b;
+  --blue: #194d7d;
+  --nav: #173c61;
+  --light: #edf4fb;
+  --paper: #fff;
+  --border: #b9ccde;
+  --focus: #7c3500;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #f5f8fc;
+  font: 1rem/1.6 Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3, p, figure, dl {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2rem, 5.5vw, 3.1rem);
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(1.4rem, 4vw, 1.85rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p + p, h1 + p, h3 + p {
+  margin-top: 0.65rem;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.15em;
+}
+
+/* Keep keyboard focus visible. The header uses a light ring on dark blue. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.site-header a:focus-visible {
+  outline-color: #ffda86;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 1;
+  padding: 0.65rem 1rem;
+  color: var(--ink);
+  background: #ffda86;
+  border-radius: 4px;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  background: var(--nav);
+  color: var(--paper);
+  border-bottom: 4px solid #83b0dc;
+}
+
+.header-inner, main, .site-footer p {
+  width: min(100% - 2rem, 69rem);
+  margin-inline: auto;
+}
+
+.header-inner {
+  padding-block: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.4rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.35rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.58rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--paper);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.nav-list a:hover, .nav-list a:focus-visible {
+  background: #285982;
+  text-decoration: underline;
+}
+
+.nav-list .home-link {
+  border-color: #aac6df;
+}
+
+main {
+  padding-block: 1.15rem 2.5rem;
+}
+
+main:focus-visible {
+  outline-offset: 1px;
+}
+
+section {
+  padding: clamp(1rem, 4vw, 2rem);
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+section:last-child {
+  margin-bottom: 0;
+}
+
+h2[id], #introduction {
+  scroll-margin-top: 1rem;
+}
+
+.intro {
+  background: var(--light);
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 0.82rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.intro h1 + p {
+  max-width: 67ch;
+}
+
+.concepts {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.concepts > div {
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.comparison {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.comparison caption {
+  margin-bottom: 0.45rem;
+  text-align: left;
+  color: var(--muted);
+}
+
+.comparison th, .comparison td {
+  border: 1px solid var(--border);
+  padding: 0.55rem clamp(0.45rem, 2vw, 0.85rem);
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.comparison th {
+  color: var(--paper);
+  background: var(--nav);
+}
+
+.comparison tr:nth-child(even) td {
+  background: var(--light);
+}
+
+.takeaway {
+  border-left: 4px solid var(--blue);
+  margin-top: 1rem;
+  padding: 0.55rem 0.8rem;
+  background: var(--light);
+}
+
+.concepts dt {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.concepts dd {
+  margin: 0.25rem 0 0;
+}
+
+code {
+  padding: 0.06em 0.2em;
+  border-radius: 3px;
+  background: var(--light);
+  color: var(--nav);
+  font-size: 0.94em;
+  overflow-wrap: anywhere;
+}
+
+.workflow-figure {
+  margin-top: 1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--light);
+}
+
+figcaption {
+  font-weight: bold;
+  margin-bottom: 0.75rem;
+}
+
+/* The text follows the same order as the arrows. The arrows are decorative. */
+.diagram {
+  display: grid;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diagram li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--paper);
+  font-size: 0.94rem;
+  font-weight: bold;
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--blue);
+}
+
+.diagram li:not(:last-child)::after {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  left: calc(50% - 0.26rem);
+  content: "";
+  width: 0.52rem;
+  height: 0.52rem;
+  border: solid var(--blue);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.workflow-steps {
+  padding-left: 1.35rem;
+  margin: 1rem 0 0;
+}
+
+.workflow-steps li + li {
+  margin-top: 0.65rem;
+}
+
+.question {
+  margin-top: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.question summary {
+  min-height: 44px;
+  padding: 0.65rem 2.85rem 0.65rem 0.75rem;
+  position: relative;
+  cursor: pointer;
+  font-weight: bold;
+  list-style: none;
+  border-radius: 5px;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+.question summary::before, .question summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  width: 0.8rem;
+  height: 2px;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+.question:not([open]) summary::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.question summary:hover, .question[open] summary {
+  background: var(--light);
+}
+
+.question p {
+  margin: 0.75rem;
+  padding-left: 0.65rem;
+  border-left: 3px solid var(--blue);
+}
+
+.resources {
+  padding-left: 1.15rem;
+  margin: 0;
+}
+
+.resources li + li {
+  margin-top: 0.4rem;
+}
+
+.resources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: bold;
+}
+
+.resources span {
+  display: block;
+  color: var(--muted);
+}
+
+.site-footer {
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--border);
+  background: var(--light);
+  color: var(--muted);
+}
+
+@media (min-width: 38rem) {
+  .concepts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 54rem) {
+  .concepts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .diagram {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .diagram li:not(:last-child)::after {
+    top: calc(50% - 0.26rem);
+    right: -0.85rem;
+    left: auto;
+    transform: rotate(-45deg);
+  }
+}
