@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTTP and HTTPS | Web Docs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top-header">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <span class="brand">Web Lessons</span>
+
+        <details class="dropdown">
+          <summary class="dropdown-btn">HTTP &#9662;</summary>
+          <ul class="dropdown-menu">
+            <li><a href="#http-vs-https">HTTP vs HTTPS</a></li>
+            <li><a href="#request-response">Request & Response</a></li>
+            <li><a href="#status-codes">Status Codes (200, 404, 500)</a></li>
+            <li><a href="#quick-questions">Quick Questions</a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="page-intro">
+      <h1>HTTP and HTTPS</h1>
+      <p class="lead">
+        How your browser requests pages, how servers reply, and why encryption keeps your connection safe.
+      </p>
+    </div>
+
+    <section class="card" id="http-vs-https">
+      <span class="tag">Core Concept</span>
+      <h2>HTTP vs HTTPS</h2>
+      <p>
+        <strong>HTTP</strong> is a client-server protocol where the client (usually a browser) sends a request and the server sends back a response. By default, HTTP is stateless, meaning each request is handled independently unless extra data (like cookies or tokens) is sent.
+      </p>
+      <p>
+        <strong>HTTPS</strong> is HTTP over an encrypted connection (TLS). It protects privacy and integrity so attackers cannot easily read or alter data in transit, and it verifies the server's identity using a certificate.
+      </p>
+    </section>
+
+    <section class="card" id="request-response">
+      <span class="tag">Practical Example</span>
+      <h2>Request and Response Flow</h2>
+      <p>
+        Suppose you open <code>example.com/about</code>. Your browser sends a request line with method <code>GET</code>, path <code>/about</code>, and headers (like <code>Host</code>).
+      </p>
+      <p>
+        The server processes the request and replies with a status line (<code>200 OK</code>), response headers (like <code>Content-Type</code>), and the HTML body so your browser can display the page.
+      </p>
+
+      <img
+        src="RequestandResponseFlow.jpeg"
+        alt="Browser sending 1. GET /about (Request) to Server and receiving 2. 200 OK + HTML (Response)"
+        class="diagram-img"
+      >
+    </section>
+
+    <h2 class="section-heading" id="status-codes">Common Status Codes</h2>
+    <div class="cards-grid">
+      <article class="card status-200">
+        <span class="tag">200 OK · Successful</span>
+        <h3>Request Succeeded</h3>
+        <p>
+          The server understood the request and returned the requested resource. <strong>Scenario:</strong> You open <code>/about</code> and the page loads normally.
+        </p>
+      </article>
+
+      <article class="card status-404">
+        <span class="tag">404 Not Found · Client Error</span>
+        <h3>Page Missing</h3>
+        <p>
+          The server cannot find a resource matching the requested URL. <strong>Scenario:</strong> You mistype <code>/abotu</code> or visit a deleted page.
+        </p>
+      </article>
+
+      <article class="card status-500">
+        <span class="tag">500 Internal Server Error · Server Error</span>
+        <h3>Internal Failure</h3>
+        <p>
+          The server encountered an unexpected error while fulfilling a valid request. <strong>Scenario:</strong> You submit a form and the backend code or database fails.
+        </p>
+      </article>
+    </div>
+
+   <section class="card" id="quick-questions">
+      <span class="tag">Knowledge Check</span>
+      <h2>Quick Questions</h2>
+
+      <div class="question-item">
+        <p class="question-text">1. What extra protection does HTTPS add over plain HTTP?</p>
+        <details class="answer-box">
+          <summary>Show answer</summary>
+          <p>
+            HTTPS encrypts the connection using TLS so others on the network cannot easily read or change the data in transit, and it verifies the server's identity.
+          </p>
+        </details>
+      </div>
+
+      <div class="question-item">
+        <p class="question-text">2. In the <code>/about</code> visit, what parts are inside a request and a response?</p>
+        <details class="answer-box">
+          <summary>Show answer</summary>
+          <p>
+            The request includes the method (<code>GET</code>), path (<code>/about</code>), and headers (like <code>Host</code>). The response includes the status code (like <code>200 OK</code>), headers (like <code>Content-Type</code>), and the HTML body.
+          </p>
+        </details>
+      </div>
+
+      <div class="question-item">
+        <p class="question-text">3. Which status group is <code>404</code> in (client or server), and how is it different from <code>500</code>?</p>
+        <details class="answer-box">
+          <summary>Show answer</summary>
+          <p>
+            <code>404</code> is a client error meaning the requested page/URL was not found on the server, while <code>500</code> is a server error meaning something failed inside the server while handling the request.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Web Lessons - Beginner Guide to HTTP & HTTPS</p>
+      <a href="index.html">Return to Homepage</a>
+    </div>
+  </footer>
+</body>
+</html>
